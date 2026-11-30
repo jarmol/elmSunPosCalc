@@ -106,7 +106,7 @@ function getOption() {
     console.log("Time Zone Offset: ", d.offset); 
     console.log('Other city time', tzName, dateCity); 
     let text = "UTC date and time " + currentUTC 
-        + "<br>Local date and time " + local_time_string
+        + "<br>Local date and time " + local_time_string.slice(0, 33)
         + "<br>City " + name + " date and time " + dateCity
     
     const hour = d.getUTCHours();
@@ -124,6 +124,7 @@ function getOption() {
     
     // Test Tokyo offset = 540 minutes = 9 hours
     let otherOffset = getOffset(cities[row].timeZoneID);
+    let offsetUTC = otherOffset / 60;
     console.log(cities[row].city, otherOffset, 'offset minutes');
 
 function getOffset(tzName) {
@@ -136,7 +137,7 @@ function getOffset(tzName) {
 }
     // Read article https://www.slingacademy.com/article/manipulating-time-zones-in-javascript-without-libraries/
     otherOffset = getOffset(cities[row].timeZoneID);
-    text += "<br>" + otherCity + ": " + otherTime 
+    text += "<br>" + otherCity + ": " + otherTime + ' UTC + ' + offsetUTC 
          + "<br>Time Zone Name: " + tzName + "<br>";
     
     let JD = calculateJD(year, month, day, hour, minute, second) - 0.5; // JD starts at noon, so subtract 0.5 to get the correct JD for the current time
@@ -397,16 +398,16 @@ text += noonText +  sunriseText + sunsetText
 
 */
 
-    document.getElementById("results").innerHTML = '<br>City ' + name
+    document.getElementById("results").innerHTML = '<br>City ' + '<b>' + name + '</b>'
         + '<br> Latitude ' + lat + '°  Longitude ' + lon + '°<br>' + text
         + "<p>JDN " + zJDN + ", JD " + JD.toFixed(6) + "</p>"
         + "<p>Solar Declination " + sunDeclin(jCent).toFixed(3) + "°</p>";
 }
 
 const cities = [
-    { city: "Helsinki", latitude: 60.1695, longitude: 24.9354, language: 'fi-FI', timeZoneID: "Europe/Helsinki" },
+    { city: "Helsinki", latitude: 60.1695, longitude: 24.9354, language: 'en-FI', timeZoneID: "Europe/Helsinki" },
     { city: "London", latitude: 51.5074, longitude: -0.1278, language: 'en-GB', timeZoneID: "Europe/London" },
-    { city: "Stockholm", latitude: 59.3293, longitude: 18.0686, language: 'sv', timeZoneID: "Europe/Stockholm" },
+    { city: "Stockholm", latitude: 59.3293, longitude: 18.0686, language: 'sv-SE', timeZoneID: "Europe/Stockholm" },
     { city: "Oslo", latitude: 59.9139, longitude: 10.7522, language: 'no-NO', timeZoneID: "Europe/Oslo" },
     { city: "Berlin", latitude: 52.5200, longitude: 13.4050, language: 'de-DE', timeZoneID: "Europe/Berlin" },
     { city: "München", latitude: 48.1380, longitude: 11.5750, language: 'de-DE', timeZoneID: "Europe/Berlin" },
