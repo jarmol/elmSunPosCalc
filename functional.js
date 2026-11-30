@@ -133,6 +133,7 @@ function getOffset(tzName) {
    let hours = parseInt(dtString.slice(-8), 10);
    let minutes = parseInt(dtString.slice(-5), 10);
    let offset = 60*(hours - 12) + minutes;
+   if (offset == -660) {offset += 1440};
    return (offset);
 }
     // Read article https://www.slingacademy.com/article/manipulating-time-zones-in-javascript-without-libraries/
@@ -432,7 +433,8 @@ const cities = [
     { city: "Utsjoki", latitude: 69.90954, longitude: 27.0295, language: 'fi-FI', timeZoneID: "Europe/Helsinki" },
     { city: "Delhi", latitude: 28.6100, longitude:  77.2300, language: 'hi-IN', timeZoneID: "Asia/Kolkata" },
     { city: "Tokyo", latitude: 35.7000, longitude: 139.7700, language: 'ja-JP', timeZoneID: "Asia/Tokyo" },
-    { city: "Sydney AUS", latitude: -33.870, longitude: 151.2200, language: 'en-AU', timeZoneID: "Australia/Sydney" }
+    { city: "Sydney AUS",  latitude: -33.870, longitude: 151.2200, language: 'en-AU', timeZoneID: "Australia/Sydney" },
+    { city: "Auckland NZ", latitude: -36.849, longitude: 174.7650, language: 'en-NZ', timeZoneID: "Pacific/Auckland" }
 ];
 
 document.querySelector("#runButton").addEventListener("click", getOption);
