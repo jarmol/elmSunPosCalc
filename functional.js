@@ -434,7 +434,8 @@ const cities = [
     { city: "Delhi", latitude: 28.6100, longitude:  77.2300, language: 'hi-IN', timeZoneID: "Asia/Kolkata" },
     { city: "Tokyo", latitude: 35.7000, longitude: 139.7700, language: 'ja-JP', timeZoneID: "Asia/Tokyo" },
     { city: "Sydney AUS",  latitude: -33.870, longitude: 151.2200, language: 'en-AU', timeZoneID: "Australia/Sydney" },
-    { city: "Auckland NZ", latitude: -36.849, longitude: 174.7650, language: 'en-NZ', timeZoneID: "Pacific/Auckland" }
+    { city: "Auckland NZ", latitude: -36.849, longitude: 174.7650, language: 'en-NZ', timeZoneID: "Pacific/Auckland" },
+    { city: "Honolulu US", latitude:  21.307, longitude: -157.8580, language: 'en-US', timeZoneID: "Pacific/Honolulu" }
 ];
 
 document.querySelector("#runButton").addEventListener("click", getOption);
