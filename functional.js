@@ -3,24 +3,16 @@
 // The goal of this version:
 // Not using of the library Luxon.
 
-// Outcomment the following line to use the
+// Outcommented the following line to use the
 // standard DateTime object instead of Luxon
 // import { DateTime } from "https://cdn.jsdelivr.net/npm/luxon@3.4.4/+esm";
 
 let now =  new Date(); // This is as string in ISO format
-// How to format it to UTC? AI did not know the following
-// I found it in W3Schools 
 // Checking the current time in ISO, UTC and local time
-let utcDate = now.toUTCString();
 let isoTime = now.toISOString();
-console.log('ISO string', now.toISOString());
+console.log('ISO string', isoTime);
 console.log('Local date and time', now.toString());
-console.log('UTC date and time ' + utcDate);
 
-// Probably not needed, but I keep it here for now
-// function formatISO(value) {
-// return value.toISO({precision: 'second'});
-//}
 /**
  * @typedef {object} City
  * @property {string} city
@@ -82,14 +74,12 @@ function getOption() {
     let lon = cities[row].longitude;
     let tzName = cities[row].timeZoneID;
     let language = cities[row].language;
-    now = new Date(); // Get current date and time in milliseconds since epoch
     let local_time = now; // Local time in the system's timezone
     let local_time_string = local_time.toString();
     // Get current date and time UTC
     let d = now;
     let currentUTC = now.toUTCString();
     let dateCity = d.toLocaleString(language,    { timeZone: tzName });
-    //let dateCity = DateTime.fromISO(currentUTC).setZone(tzName)
     console.log('dateCity', dateCity);
     console.log('d.getHours, d always local?', d.getHours());
     console.log('d.getUTCHours ', d.getUTCHours());
@@ -115,7 +105,10 @@ function getOption() {
     const day = d.getUTCDate();
     const month = 1 + d.getUTCMonth();
     const year = d.getUTCFullYear();
-    let zJDN = 0.5 + calculateJD(year, month, day, 0, 0, 0); // JD starts at noon, so subtract 0.5 to get the correct JD for the current time
+    let zJDN = 0.5 + calculateJD(year, month, day, 0, 0, 0); 
+    // JD starts at noon, so subtract 0.5 to get
+    //  the correct JD for the current time
+    
     console.log('JDN', zJDN, 'for UTC');
 
     let otherCity = cities[row].city;
