@@ -131,8 +131,10 @@ function getOffset(tzName) {
 }
     // Read article https://www.slingacademy.com/article/manipulating-time-zones-in-javascript-without-libraries/
     otherOffset = getOffset(cities[row].timeZoneID);
-    text += "<br>" + otherCity + ": " + otherTime + ' UTC + ' + offsetUTC 
-         + "<br>Time Zone Name: " + tzName + "<br>";
+    text += "<br>" + otherCity + ": " + otherTime;
+    if (offsetUTC >= 0) { text += ' UTC + ' + offsetUTC}
+    else { text += ' UTC ' + offsetUTC}; 
+    //     + "<br>Time Zone Name: " + tzName + "<br>";
     
     let JD = calculateJD(year, month, day, hour, minute, second) - 0.5; // JD starts at noon, so subtract 0.5 to get the correct JD for the current time
     zJDN = calculateJD(year, month, day, 0, 0, 0); // JD starts at noon, so subtract 0.5 to get the correct JD for the current time
