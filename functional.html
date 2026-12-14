@@ -61,6 +61,16 @@
       border-radius: 4px;
       cursor: pointer;
       font-size: 18px;}
+    .city-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      background-color: transparent;
+      padding: 0;
+      border-radius: 0;
+      margin-right: 0;
+    }
 </style>
 </head>
 
@@ -70,8 +80,9 @@
        ☀️ Solar Calculator
     </h1>
 
-    <label>Select a city and click RUN:</label>
-    <select id="select1">
+    <div class="city-controls">
+      <label for="select1">Select a city:</label>
+      <select id="select1">
         <option value="1">Helsinki</option>
         <option value="2">London</option>
         <option value="3">Stockholm</option>
@@ -102,14 +113,11 @@
         <option value="28">Sydney AU</option>
         <option value="29">Auckland NZ</option>
         <option value="30">Honolulu US</option>
-
-    </select>
+      </select>
+      <button id="runButton">RUN</button>
+    </div>
 
     <p id="results"></p>
-    
-    <button id="runButton">
-        RUN
-    </button>
    </div>
     <script type="module" src="functional.min.js?v1"></script>
 </body>
